@@ -1,0 +1,19 @@
+{
+  "name": "rebote",
+  "version": "1.0.0",
+  "description": "REBOTE: juego musical por equipos para la tele y el móvil",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node scripts/prueba.js",
+    "comprobar": "node scripts/comprobar.js"
+  },
+  "dependencies": {
+    "@fontsource/passion-one": "^5.0.0",
+    "@fontsource/rubik": "^5.0.0",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}
