@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rebote</title>
+<style>
+body{margin:0;height:100vh;background:#0b1030;color:#fff;font:500 40px Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{font-size:200px;margin:0;line-height:1;text-transform:uppercase}
+p{margin:24px 0;max-width:1400px}
+input{font:700 44px Arial;width:1100px;padding:24px;border:0;border-radius:18px;text-align:center}
+button{font:700 44px Arial;margin-top:32px;padding:24px 60px;border:0;border-radius:18px;background:#ffd60a;color:#0b1030}
+input:focus,button:focus{outline:8px solid #fff;outline-offset:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Rebote</h1>
+<p id="msg">Conectando con el servidor…</p>
+<input id="url" type="url" placeholder="https://tu-juego.onrender.com" hidden>
+<button id="ok" hidden>Conectar</button>
+<button id="cambiar">Cambiar servidor</button>
+<script>
+/* La app abre el juego desde tu servidor, así siempre está actualizada.
+   Puedes escribir aquí tu dirección para no teclearla en la tele: */
+var SERVIDOR = '';
+
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, parado = false, inicio = Date.now();
+  function leer() { try { return localStorage.getItem('servidor') || SERVIDOR; } catch (e) { return SERVIDOR; } }
+  function salir() { try { tizen.application.getCurrentApplication().exit(); } catch (e) { history.back(); } }
+  try { if (sessionStorage.getItem('abierta')) { sessionStorage.removeItem('abierta'); return salir(); } } catch (e) {}
+
+  function pedir(texto) {
+    parado = true;
+    $('msg').textContent = texto || 'Escribe la dirección de tu juego';
+    $('url').hidden = $('ok').hidden = false; $('cambiar').hidden = true;
+    $('url').value = leer() || 'https://';
+    $('url').focus();
+  }
+  function probar(u) {
+    if (parado) return;
+    var x = new XMLHttpRequest(), hecho = false;
+    function otra() {
+      if (hecho || parado) return; hecho = true;
+      if (Date.now() - inicio > 120000) return pedir('No consigo conectar con ' + u + '. Revisa la dirección.');
+      $('msg').textContent = 'Despertando el servidor. Puede tardar un minuto…';
+      setTimeout(function () { probar(u); }, 3000);
+    }
+    x.open('GET', u + '/salud', true); x.timeout = 15000;
+    x.onload = function () {
+      if (parado) return;
+      if (x.status === 200 && x.responseText.indexOf('"ok"') >= 0) {
+        hecho = true;
+        try { sessionStorage.setItem('abierta', '1'); } catch (e) {}
+        location.href = u + '/tv';
+      } else otra();
+    };
+    x.onerror = x.ontimeout = otra;
+    x.send();
+  }
+  function conectar() {
+    var u = $('url').value.trim().replace(/\/+$/, '').replace(/\/(tv|jugar)$/, '');
+    if (!/^https?:\/\//.test(u)) u = 'https://' + u;
+    if (u.length < 12) return pedir();
+    try { localStorage.setItem('servidor', u); } catch (e) {}
+    parado = false; inicio = Date.now();
+    $('url').hidden = $('ok').hidden = true; $('cambiar').hidden = false;
+    $('msg').textContent = 'Conectando con el servidor…'; $('cambiar').focus();
+    probar(u);
+  }
+  $('ok').onclick = conectar;
+  $('cambiar').onclick = function () { pedir(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.keyCode === 10009) salir();
+    else if (e.keyCode === 40 && !$('ok').hidden) $('ok').focus();
+    else if (e.keyCode === 38 && !$('url').hidden) $('url').focus();
+    else if ((e.keyCode === 13 || e.keyCode === 65376) && document.activeElement === $('url')) { $('url').blur(); $('ok').focus(); e.preventDefault(); }
+  });
+  var u = leer();
+  if (u) { $('cambiar').focus(); probar(u); } else pedir();
+})();
+</script>
+</body>
+</html>
