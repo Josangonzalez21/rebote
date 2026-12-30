@@ -59,7 +59,7 @@ h1,h2,.cifra,.codigo,.nombre,.disco strong,#pulsador strong{font-family:Titulo,I
 .banda{position:absolute;top:2rem;left:0;right:0;text-align:center}
 .pill{display:inline-block;background:var(--tinta);padding:.5rem 1.5rem;border-radius:3rem;margin:0 .4rem;font-weight:700;font-size:1.7rem}
 
-.panel{position:absolute;top:2.5rem;bottom:2.5rem;left:28.5rem;width:39rem;background:#fff;color:var(--tinta);border-radius:2rem;padding:2rem 2.4rem;display:flex;flex-direction:column;justify-content:space-between}
+.panel{position:absolute;top:2.5rem;bottom:2.5rem;left:50%;margin-left:-19.5rem;width:39rem;background:#fff;color:var(--tinta);border-radius:2rem;padding:2rem 2.4rem;display:flex;flex-direction:column;justify-content:space-between}
 .unirse{display:flex;align-items:center}
 .unirse img{width:14.5rem;height:14.5rem;margin-right:2rem;flex:none}
 .unirse>div{min-width:0}
@@ -98,7 +98,7 @@ h1,h2,.cifra,.codigo,.nombre,.disco strong,#pulsador strong{font-family:Titulo,I
 .botones{display:flex}
 .botones .boton{margin:1.6rem .8rem 0}
 
-.ficha{position:absolute;top:7rem;bottom:2.5rem;left:28.5rem;width:39rem;background:#fff;color:var(--tinta);border-radius:2rem;padding:1.8rem 2.2rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.ficha{position:absolute;top:7rem;bottom:2.5rem;left:50%;margin-left:-19.5rem;width:39rem;background:#fff;color:var(--tinta);border-radius:2rem;padding:1.8rem 2.2rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
 .ficha img{width:15rem;height:15rem;border-radius:1rem}
 .ficha .art{font-size:2.6rem;font-weight:700;line-height:1.15}
 .datos{width:100%}
